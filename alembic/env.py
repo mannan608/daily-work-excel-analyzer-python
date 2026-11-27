@@ -7,25 +7,32 @@ from alembic import context
 from app.core.config import settings
 from app.database.connection import Base
 
-# Register all SQLAlchemy models
+# Import all models for Alembic discovery
 from app import models
 
 
 config = context.config
 
-if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
 
-# Load database URL from .env
+# Configure logging only when logging sections exist
+if config.config_file_name is not None:
+    if config.file_config.has_section("loggers"):
+        fileConfig(config.config_file_name)
+
+
+# Database URL from .env
 config.set_main_option(
     "sqlalchemy.url",
     settings.DATABASE_URL.replace("%", "%%")
 )
 
+
+# SQLAlchemy metadata
 target_metadata = Base.metadata
 
 
 def run_migrations_offline():
+
     url = config.get_main_option("sqlalchemy.url")
 
     context.configure(
@@ -41,6 +48,7 @@ def run_migrations_offline():
 
 
 def run_migrations_online():
+
     connectable = engine_from_config(
         config.get_section(config.config_ini_section),
         prefix="sqlalchemy.",
@@ -48,6 +56,7 @@ def run_migrations_online():
     )
 
     with connectable.connect() as connection:
+
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
