@@ -1,0 +1,14 @@
+
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+alembic
+python-dotenv
+pandas
+openpyxl
+python-multipart
+jinja2
+celery
+redis
+email-validator
