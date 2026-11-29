@@ -1,5 +1,6 @@
 
 from datetime import datetime
+from sqlalchemy import JSON
 
 from sqlalchemy import (
     String,
@@ -88,3 +89,13 @@ class WorksheetImport(Base):
         back_populates="worksheet",
         cascade="all, delete-orphan"
     )
+detected_columns: Mapped[list | None] = mapped_column(
+    JSON,
+    nullable=True
+)
+
+header_row: Mapped[int] = mapped_column(
+    Integer,
+    default=1,
+    nullable=False
+)
